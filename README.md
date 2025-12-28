@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Sure. Here is a **clean, professional English README** that matches your architecture and decisions.
 
-## Getting Started
+---
 
-First, run the development server:
+# Digital Menu (Next.js + Tailwind) — Fully Static
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+This project is a **single-page digital food menu** built with **Next.js App Router** and **Tailwind CSS**, designed to be **fully static**, fast, and easy to deploy on any static hosting.
+
+It supports **category tabs**, **smooth scrolling**, **scroll-spy for active categories**, and a **modern RTL-friendly UI** (Persian content).
+
+---
+
+## Features
+
+* ✅ **Fully static (SSG)** — no server, no API, no database
+* ✅ Built with **Next.js App Router**
+* ✅ **Fast initial load** and minimal JavaScript
+* ✅ Category tabs with **active indicator**
+* ✅ Scroll-spy: active category updates while scrolling
+* ✅ Click category → smooth scroll with header offset
+* ✅ Floating “Scroll to Top” button (high z-index)
+* ✅ Optimized images using `next/image`
+* ✅ Clean separation between **Server Components** and **Client Islands**
+* ✅ Modern, minimal UI with TailwindCSS
+* ✅ RTL layout (Persian language)
+
+---
+
+## Tech Stack
+
+* **Next.js** (App Router)
+* **React**
+* **TypeScript**
+* **Tailwind CSS**
+* **next/image**
+
+---
+
+## Architecture Overview
+
+The app follows a **recommended App Router pattern**:
+
+### 1. Server Components (SSG Container)
+
+* Render **all menu content** (categories, items, images)
+* No client state, no effects
+* Fast, SEO-friendly, minimal JS
+
+### 2. Client Islands (Small Interactive Parts)
+
+Only the parts that need interactivity are client components:
+
+* Category tabs (click → scroll)
+* Scroll-spy (IntersectionObserver)
+* Scroll-to-top button
+
+This keeps the JavaScript bundle **small and focused**.
+
+---
+
+## Folder Structure
+
+```
+src/
+  app/
+    page.tsx                  # Entry point (Server Component / SSG)
+  data/
+    menu.ts                   # Static menu data
+  components/
+    menu/
+      MenuShell.tsx           # Server layout container
+      MenuSections.tsx        # Server-rendered menu sections
+      MenuClientIslands.tsx   # Client boundary
+      MenuTabs.client.tsx     # Category tabs (client)
+      ScrollSpy.client.tsx    # Scroll spy logic (client)
+      ScrollToTop.client.tsx  # Floating button (client)
+  hooks/
+    useScrollSpy.ts           # Scroll spy logic
+    useScrollTopButton.ts     # Scroll-to-top logic
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Static Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All menu data lives in a static file:
 
-## Learn More
+```
+src/data/menu.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+Each item includes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* title
+* description
+* price
+* image path
+* optional badge (e.g. “New”, “Best Seller”)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+No runtime fetching is required.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Image Optimization
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Images are stored locally in `/public/menu`
+* Use **WebP / AVIF** for best compression
+* Rendered with `next/image` for:
+
+  * lazy loading
+  * responsive sizing
+  * layout stability
+
+Because the app is fully static, the config includes:
+
+```ts
+images: {
+  unoptimized: true,
+}
+```
+
+---
+
+## Scrolling Behavior
+
+* Clicking a category scrolls to its section
+* A fixed header offset is applied so section titles are fully visible
+* While scrolling, the active category updates automatically using `IntersectionObserver`
+
+---
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Static Build & Deployment
+
+To generate a fully static output:
+
+```bash
+npm run build
+```
+
+The output will be in:
+
+```
+out/
+```
+
